@@ -8,15 +8,38 @@ is useful both when you know exactly what you need and when you are still compar
 possible terms, types, properties, symbols, or libraries. Libraries and Search are
 available without a PCA role.
 
-## Search in the PCA platform
+## Browse a collection
 
-1. Open the search area of the platform.
-2. Enter a preferred label, synonym, phrase, or known IRI.
-3. Compare labels, resource types, collections or ontologies, and status.
-4. Apply the available result filters and narrow broad wording when needed.
-5. Open several plausible results; a matching label alone is not enough.
-6. Inspect hierarchy, definitions, mappings, and version or replacement links.
-7. Confirm the resource and its status before reuse.
+Open **Libraries** and find **Our collections**. Enter a name in **Find a collection**,
+or expand a content category and its folders. A folder's count includes collections
+in its subfolders. The same collection can appear in more than one folder and counts
+once in the overall total.
+
+Choose **Content category** to narrow the list to one branch. Use **Collection type**
+when available, or **Clear filters** to start again. A visible collection without a
+folder can appear under **Unfiled collections**. If a collection is absent from the
+overview, try Search or open its known IRI.
+
+## Find a resource or an external code
+
+1. Open **Search**. Enter a name, synonym, IRI or external catalogue code.
+2. Narrow the results with **Collections**, **Status** or **Type**. Selecting two
+   collections includes results from either collection.
+3. To find out how an external code relates to the result, expand its **Mapping** or
+   **Definition source** explanation. A mapping shows the direction and kind of
+   relationship. A definition source identifies evidence for the wording.
+4. Open a result and compare its definition, collection and status before reuse.
+
+For example, a search for `00123` might find a class mapped to that external code
+and a different class whose definition cites it. Under **Reference type**, choose
+**Mappings** or **Definition sources** to narrow the results. With both selected,
+either kind qualifies. Clear both to include ordinary text matches again.
+
+Under **Catalogue / source**, select a source to include all its releases or expand it
+to select a specific release. **Version not specified** means the reference has no
+recorded version. A result with several matching references appears once. Mappings
+and citations involving known Rejected or Deprecated resources are excluded from
+reference matches.
 
 ## Read the results in context
 
@@ -25,7 +48,7 @@ A matching label is only a starting point. Open plausible results and compare:
 - the preferred label or other labels
 - the type of content you are looking at
 - the ontology or collection it belongs to
-- status, especially Draft, Pending review, Deprecated, or Externally managed
+- status, especially Draft, Pending review or Externally managed
 - replacement links and external mappings.
 
 Search broadly first and narrow the wording as you learn the terminology. If several

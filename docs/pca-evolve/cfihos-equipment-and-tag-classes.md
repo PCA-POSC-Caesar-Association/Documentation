@@ -20,7 +20,12 @@ Collect:
 - an optional exact resource IRI in `Replaces` for a new version.
 
 Use inherited properties to understand what the parent already supplies. Do not repeat a
-property as direct merely to make it visible.
+property as direct merely to make it visible. In the class form, search by property
+name, description or IRI. If two results have the same name, compare the complete IRIs.
+Use **Copy IRI** in the direct or inherited property table to record the exact resource.
+
+For a direct property with a dimension, select the applicable SI or Imperial unit
+where offered. An empty unit field means no unit was selected.
 
 ## Create in the UI
 

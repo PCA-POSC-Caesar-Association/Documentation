@@ -3,7 +3,8 @@ title: Authentication and authorization
 description: Use PCA's delegated OAuth flow safely and understand how Reader, Creator, and Reviewer access differ.
 ---
 
-PCA uses Microsoft identity and OAuth 2.0 to protect its APIs. Authentication establishes
+Use an OAuth 2.0 access token for protected PCA operations. Public resource reads and
+eligible collection downloads work without a token. Authentication establishes
 the identity of a person or registered application. Authorization then checks whether
 that identity has the PCA role required for the requested action.
 
@@ -11,8 +12,9 @@ that identity has the PCA role required for the requested action.
 
 | Request | Required access |
 |---|---|
-| Interactive Libraries and Search, and HTML content pages | No PCA role |
-| Search API and machine-readable retrieval, including JSON, symbols, and IMF SHACL | Reader or Creator |
+| Interactive Libraries and Search, direct HTML, JSON and RDF resource reads, and eligible collection downloads | No PCA role |
+| Search API, engineering-symbol list and complete IMF SHACL for a registered integration | Reader or Creator |
+| Read-only SPARQL query | SPARQL Reader (`SparqlReader`) |
 | Create or update supported content | Creator |
 | Submit a Draft | Creator or Reviewer |
 | Review submitted content | Reviewer |
@@ -30,27 +32,17 @@ find or enter those values yourself.
 
 *Select the delegated scope before continuing to Microsoft sign-in.*
 
-### Fetch the IDO core ontology
+### Try a public resource request
 
-After sign-in returns you to Swagger:
+You can try the IDO core ontology without authorizing. In Swagger, open **Read reference
+data by IRI**, choose `GET /{family}/{termPath}` and select **Try it out**. Enter
+`ontology` for `family` and `lis14/ont/core` for `termPath`. Select `text/turtle`
+and **Execute**. If the browser cannot send a path with embedded slashes, use the
+[direct HTTPS request](get-content-through-the-api.md#read-an-ontology).
 
-1. Expand **Reference Data**, then expand `GET /ontology/{termPath}`.
-2. Select **Try it out**.
-3. Enter `lis14/ont/core` for `termPath`.
-4. Select `3` for `detailLevel` to request the complete ontology.
-5. Select `text/turtle` as the response media type.
-6. Select **Execute**. Swagger sends the bearer token and calls the environment where
-   that Swagger page is hosted.
-
-![Swagger request for the IDO core ontology with detailLevel 3 and Turtle selected](../images/platform/swagger-ido-detail-level.jpg)
-
-*The IDO core request uses the ontology path, complete detail level, and Turtle
-representation.*
-
-Swagger is a convenient test interface, but it is not a complete endpoint catalogue.
-Some search and dereferencing routes are intentionally omitted. Use the
-[endpoint reference](api-reference.md) to choose a supported route, then use Swagger for
-the request schemas it exposes.
+For protected operations, authorize before selecting **Execute**. The
+[endpoint reference](api-reference.md) lists routes and formats, including the search
+index, which is omitted from Swagger.
 
 ## Authorize a user in a registered client
 
@@ -60,7 +52,7 @@ Microsoft Entra application registration, a registered redirect URI, delegated a
 to the PCA API, and the required consent. Contact PCA before implementation to confirm
 the registration and access arrangement.
 
-1. Ask PCA to provision the user and the required Reader, Creator, or Reviewer role.
+1. Ask PCA for the role required by the operation in that environment.
 2. Register the client and its redirect URI, and configure the delegated PCA API
    permission and consent in coordination with PCA.
 3. Configure the client with the Microsoft identity values supplied or approved by PCA.
@@ -105,7 +97,7 @@ Read the `access_token` from the response and use it for a PCA request:
 ```bash
 curl --header 'Authorization: Bearer <access-token>' \
   --header 'Accept: application/json' \
-  'https://posccaesar.org/<supported-resource-path>'
+  'https://posccaesar.org/search/search-index'
 ```
 
 Do not copy a personal browser token into a service. A person's role does not transfer

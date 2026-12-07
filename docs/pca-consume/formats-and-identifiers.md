@@ -87,15 +87,11 @@ keeping their original identifiers, include:
 - the recognized unversioned PLM ontology IRIs for core, CHEBI adaptation, document,
   process, equipment, UoM, datasheet, NORSOK Z-001, and core collect.
 
-Versioned ontologies have not moved. For example,
-`https://rds.posccaesar.org/ontology/lis14/ont/core/4.0` is still served from the legacy
-host. These ontologies are planned to move later, and machine-readable access through
-the current PCA service will then require authorization. Unknown PLM ontology paths are
-also not covered by the current routing.
-
-Do not mechanically rewrite an arbitrary `rds.posccaesar.org` IRI. Preserve the
-canonical identifier in RDF, citations, and mappings, and use PCA's resolution service
-to determine whether an older identifier is supported.
+For IDO core, the unversioned path identifies the latest release. Use
+`/ontology/lis14/ont/core/4.1` or `/ontology/lis14/ont/core/4.2` when you need
+that specific published ontology. Both paths support machine-readable formats.
+Use the unversioned page to browse IDO in HTML. For other legacy identifiers,
+follow the access link supplied by PCA and keep the original IRI in your data.
 
 ## Human-readable and machine-readable views
 
@@ -106,49 +102,31 @@ The same resource path can negotiate different views:
 
 ## Representations
 
-For dereferenceable reference data, use an explicit `Accept` header:
+For a direct resource request, send an explicit `Accept` header. These reads work
+without signing in.
 
-| `Accept` | Typical access |
+| Representation | `Accept` |
 |---|---|
-| `text/html` | Human-readable page; no PCA role required |
-| `application/json` | Reader or Creator |
-| `text/turtle` | Reader or Creator |
-| `application/ld+json` | Reader or Creator |
-| `application/trig` | Reader or Creator |
-| `application/n-triples` | Reader or Creator |
-| `application/rdf+xml` | Reader or Creator |
-| `application/n-quads` | Reader or Creator |
+| Browser page, where available | `text/html` |
+| JSON for the resource type | `application/json` |
+| RDF | `text/turtle`, `application/ld+json`, `application/rdf+xml`, `application/n-triples`, `application/trig` |
 
-Specialized endpoints have their own format set. Engineering symbols support Turtle,
-JSON-LD, and JSON. Complete IMF SHACL supports JSON-LD, plain text, Turtle, and TriG.
-Unsupported negotiation returns `406 Not Acceptable`.
-
-The following example shows the variables needed to request a supported representation
-for a resource:
+For example, use the current access URL to read the IDO Activity resource as Turtle.
 
 ```bash
-curl \
-  --header 'Accept: <representation-media-type>' \
-  --header 'Authorization: Bearer <access-token>' \
-  '<resource-identifier>'
+curl --header 'Accept: text/turtle' \
+  'https://posccaesar.org/ontology/lis14/rdl/Activity'
 ```
 
-Replace `<representation-media-type>` with a supported value from the table, and use an
-HTTPS address for `<resource-identifier>`.
+If none of your requested formats is available, the resource request returns
+`406 Not Acceptable`. For example, a direct request for `application/n-quads` receives
+`406`. The latest IDO core ontology and its 4.1 and 4.2 releases also offer
+`text/owl-manchester` when you omit `detailLevel`. Requesting only HTML at the
+4.1 or 4.2 document URL returns `406`.
 
-For content that has moved between PCA-owned hosts, such as IDO, `--location-trusted`
-is useful because curl otherwise does not forward the bearer token when a redirect
-changes the hostname. Use it only for this known PCA redirect, because the option allows
-credentials to be forwarded to the redirect target:
-
-```bash
-curl --location-trusted \
-  --header 'Accept: <representation-media-type>' \
-  --header 'Authorization: Bearer <access-token>' \
-  'https://rds.posccaesar.org/ontology/lis14/rdl/Activity'
-```
-
-Replace `<representation-media-type>` with a supported value from the table.
+Some SKOS, DCAT and SHACL resources have an external IRI and a PCA access link of the
+form `/resource?iri=…`. Follow that link for HTML or JSON. It works for supported
+resources already available in PCA. Keep the original IRI when citing the resource.
 
 ## Practical advice
 

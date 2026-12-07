@@ -19,7 +19,43 @@ provenance, lifecycle status, mappings, and historical or replacement informatio
 6. Assess external mappings and their relationship type before treating identifiers as
    equivalent.
 7. Choose the next action: follow links, retrieve a representation, edit a Draft if you
-   are its Creator, or submit it for review.
+   have Creator access, or submit it for review.
+
+## Choose the information view
+
+**Domain** opens with **Overview** expanded. Read the definition, sources and mappings
+there. On collection pages, **Makes use of** and **Requires** point to collections
+this one uses. **Used by** and **Required by** show the other direction. These are
+direct relationships. For example, if B requires A and C requires B, open B to follow
+the connection from C to A.
+
+Expand **Additional information** for other names and translations, **Hierarchy
+and usage** for related resources, and **History** for recorded changes. The sections
+available depend on the resource.
+
+Choose **Technical** when you need formal identifiers, rule sources or SHACL constraints.
+For example, a class property table shows **Defined on** so you can tell whether a
+property is declared on this class or inherited from a named parent. A term with value
+requirements can distinguish a required field, a recommended format and a published
+list of choices. If a rule summary is incomplete, follow the rule source before using
+it for validation.
+
+**Content language** changes names and descriptions where translations exist. If a
+translation is missing, PCA looks for a related language variant, then English,
+untagged text and other available languages. The interface labels stay in English.
+
+## Follow the collection menu
+
+- In CFIHOS+, expand **Equipment class** or **Tag class**. Turn on **Show other
+  resources** to find properties, picklists, dimensions and units. Open a picklist
+  to see its values. On a dimension page, open **Hierarchy and usage** to find its
+  units. For pressure, the name **bar** and its recorded **ID in CFIHOS** both open
+  the same unit. A unit without a CFIHOS ID can still be opened by name.
+- In a SKOS concept scheme, follow broader or narrower concepts. A DCAT dataset can
+  list distributions with access or download links. A SHACL shape describes rules
+  for values. Follow the links provided by the resource.
+- In Schedule Exchange, you can switch between descriptive names and the names used
+  in a schedule. See [Use Schedule Exchange](../pca-consume/schedule-exchange.md).
 
 ## Interpret the actions on a page
 

@@ -21,6 +21,11 @@ This document defines requirements for publishing ontologies, reference data, an
 
 ### Assumptions
 
+The ontology requirements below apply when publishing an OWL ontology. PCA can also
+present SKOS concept schemes and collections, DCAT datasets, and SHACL shapes using
+their own types. If your collection uses one of these models, agree its main resource,
+membership, namespace and dependencies with PCA during [onboarding](get-started-with-hosting.md).
+
 - Content is delivered as RDF in Turtle format.
 - Each file produces exactly one RDF graph.
 - Each file represents a single ontology.

@@ -16,6 +16,27 @@ missing; each resource has different parent, value, and review rules.
 | A governed list of allowed values | [Picklists](cfihos-picklists.md) | The parent and its values are one review aggregate. |
 | A physical quantity model or measurement expression | [Units and dimensions](cfihos-units-and-dimensions.md) | Create or select the dimension before the unit and numeric property. |
 
+## CFIHOS identifier numbers
+
+The target library determines how a CFIHOS+ identifier is assigned. With automatic
+numbering, save the Draft to receive its IRI. With controlled manual numbering,
+enter the eight digits assigned by your organization in **CFIHOS identifier number**.
+The form shows the complete identifier. For example, equipment number `30000042` in
+a library with prefix `ORG` gives `https://posccaesar.org/cfihos-plus/ORG-30000042`.
+
+| Content type | First two digits |
+|---|---|
+| Equipment or tag class | `30` |
+| Property | `40` |
+| UoM dimension | `45` |
+| Picklist | `50` |
+| Picklist value | `60` |
+| Unit of measure | `65` |
+
+Enter digits only. An assigned number can skip a gap but must be unused for that
+prefix and belong to the correct series. The number is fixed after the first Draft
+save. In a manually numbered picklist, each new value needs its own assigned number.
+
 ## How the workflow fits together
 
 First [prepare the common authoring information](prepare-to-create-content.md), then use

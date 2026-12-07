@@ -16,7 +16,8 @@ Creator and Reader alone do not authorize a decision.
    relationships, sources, mappings, and replacement impact.
 5. Inspect the dependency set presented for the proposed outcome.
 6. Complete the responsible working-group or collection-owner decision process.
-7. Choose approve or reject, acknowledge impact, and provide the decision justification.
+7. Choose **Approve** or **Reject** and acknowledge the impact on the listed items.
+   Give a reason for rejection. An approval comment is optional in the form.
 8. Submit the decision and verify the resulting status.
 
 ## If the review changed while open

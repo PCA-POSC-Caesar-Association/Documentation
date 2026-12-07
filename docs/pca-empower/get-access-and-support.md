@@ -3,14 +3,15 @@ title: Get access and support
 description: Request the right PCA role or integration setup and send safe, actionable diagnostic information when you need help.
 ---
 
-Libraries, Search, and HTML content pages do not require a PCA role. Use the table to
+You can browse Libraries, use Search, and read a known resource without signing in. Use the table to
 identify what your next task requires, then send the request details below to
 [PCA support](mailto:support@posccaesar.org).
 
 | Need | Request |
 |---|---|
-| Search, browse, and read HTML content pages | No role |
-| Use search or retrieval APIs, including JSON, RDF, symbols, or IMF SHACL | Reader |
+| Browse and search, read a resource by IRI as HTML, JSON or RDF, or download an eligible collection | No role |
+| Use the search API, engineering-symbol list or complete IMF SHACL in a registered integration | Reader |
+| Run read-only SPARQL queries | SPARQL Reader (`SparqlReader`) for the intended environment |
 | Create, edit, and submit Draft content | Creator |
 | Record review outcomes | Reviewer appointment through the governance process |
 

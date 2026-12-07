@@ -22,7 +22,7 @@ predicate and qualifier combinations.
 | Scope | Design, operating |
 
 Selecting several values can generate several candidate attribute types. Review every
-generated combination before saving.
+generated combination and select the candidates you want to save.
 
 ## Create in the UI
 
@@ -38,7 +38,9 @@ generated combination before saving.
 Candidate creation is not all-or-nothing. If some combinations succeed and another
 fails, the successful Drafts remain created. Record their IRIs, correct the failing
 candidate, and retry only what is missing. Search before retrying so you do not create
-duplicates.
+duplicates. If submission succeeds for only part of a batch, reopen the remaining
+Drafts and retry submission for those items. A candidate that already reached
+**Pending review** needs no further action.
 
 ## Use the API
 

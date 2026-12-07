@@ -16,7 +16,9 @@ review context; the values supply the allowed choices.
 ## Create or edit in the UI
 
 1. Open **Create > CFIHOS+ > Picklist**.
-2. Enter parent metadata and add at least one complete value.
+2. Enter parent metadata and add at least one complete value. In a library with
+   controlled manual numbering, enter the assigned `50xxxxxx` number for the picklist
+   and a distinct `60xxxxxx` number for each new value.
 3. Save as Draft.
 4. Open the Draft and edit values through the parent picklist.
 5. Verify that no value is missing a name or description and that every aggregate part
