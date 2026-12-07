@@ -10,17 +10,16 @@ name, both settings show it.
 
 ## Read a term and its requirements
 
-Open the term and read its definition, examples and value requirements. For example,
-**Country** has a published list with country codes, descriptions and original IRIs.
-For example, the entry for Norway has code `NOR`, description `Norway` and the
-original EU country IRI. Open the code to inspect the entry in PCA. The list is a reference for choosing a
-value. For Country, a supplied value needs a three-letter uppercase code, a description and a
-country IRI.
+Open **Country** and expand its published list. The entry for Norway gives the code
+`NOR`, the description `Norway` and the original EU country IRI. Select the code to
+open the entry in PCA.
 
-Required fields and recommended formats have different effects. A required field must
-be present when the value is supplied. A recommended format gives guidance. Whether
-the schedule itself needs the term depends on the exchange. Choose **Technical** to
-inspect a rule or follow its link to the SHACL shape.
+Use the list to find a reference value. To check a value you supply, read the term's
+requirements. Country requires a three-letter uppercase code, a description and a
+country IRI. The exchange determines whether a schedule needs Country at all.
+
+Other terms can show a recommended format alongside required fields. Choose
+**Technical** to inspect the format or follow the rule source to the SHACL shape.
 
 ## Retrieve a collection or term
 

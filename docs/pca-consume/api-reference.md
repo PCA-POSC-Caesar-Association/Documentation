@@ -86,7 +86,9 @@ Type-specific fields are added to that common model:
 | Engineering symbol | `dcIdentifier`, `height`, `width`, required `shape`, required-for-editor `centerOfRotation`, and `connectionPoints` |
 
 For controlled manual CFIHOS+ numbering, supply `cfihosIdentifierNumber` on creation,
-including for each new picklist value. See [CFIHOS+ extensions](../pca-evolve/cfihos-extensions.md#cfihos-identifier-numbers).
+including for each new picklist value. Omit this field for automatic numbering. A
+library created through an older integration with no CFIHOS numbering scheme can
+return a GUID-based IRI. Store the returned identifier in either case. See [CFIHOS+ extensions](../pca-evolve/cfihos-extensions.md#cfihos-identifier-numbers).
 
 For a symbol, `shape` contains geometry; center and connection-point objects carry X/Y
 positions, and a connection point also carries `id` and integer `direction`. Use Swagger

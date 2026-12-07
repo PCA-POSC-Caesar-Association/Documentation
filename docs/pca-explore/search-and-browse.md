@@ -39,7 +39,8 @@ Under **Catalogue / source**, select a source to include all its releases or exp
 to select a specific release. **Version not specified** means the reference has no
 recorded version. A result with several matching references appears once. Mappings
 and citations involving known Rejected or Deprecated resources are excluded from
-reference matches.
+reference matches. To inspect a known Rejected or Deprecated resource, open its IRI
+directly.
 
 ## Read the results in context
 
@@ -59,8 +60,5 @@ thing.
 
 ## Search from an application
 
-For code, a Reader or Creator can use `GET /search/search-index` to obtain identifiers
-and context for the next retrieval step. The route may be omitted from Swagger; the
-[API endpoint and error reference](../pca-consume/api-reference.md) describes its access
-and response behavior. To interpret a result before retrieving it, continue to
-[Read and assess content pages](understand-content-pages.md).
+Use `GET /search/search-index` for discovery. For an exact code or URI, use the
+[mapping and definition-source lookups](../pca-consume/get-content-through-the-api.md#find-a-resource-by-name-or-external-reference).
