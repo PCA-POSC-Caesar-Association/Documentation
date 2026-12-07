@@ -27,7 +27,11 @@ Draft, submit them, and receive PCA review outcomes.
 6. Identify the authoritative source, release/version convention, expected update
    frequency, and how corrections are supplied.
 7. List external dependencies and verify that imported ontologies are accessible.
-8. Prepare Turtle with one ontology and one RDF graph per file.
+8. For an OWL ontology, prepare Turtle with one ontology and one RDF graph per file.
+   For a SKOS concept scheme or collection, a DCAT dataset, or a SHACL shape library,
+   identify the main resource and the files it depends on. For example, a vocabulary
+   and its separately published shapes can have different IRIs. Supply both when
+   readers need the shapes to interpret the vocabulary's requirements.
 9. Validate every requirement in [Content host requirements](content-host-requirements.md).
 10. Agree initial publication, update validation, failure handling, and support contacts
     with PCA.

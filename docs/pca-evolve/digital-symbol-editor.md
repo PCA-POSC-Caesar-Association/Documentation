@@ -36,11 +36,10 @@ review process.
 
 The interactive editor requires Creator. API authoring uses `POST
 /esl/engineeringSymbols` and Draft updates use `PUT
-/esl/engineeringSymbols?iri=<encoded-Draft-IRI>`. A Reader or Creator can retrieve
-symbols from `GET /esl/engineeringSymbols` as Turtle, JSON-LD, or JSON.
+/esl/engineeringSymbols?iri=<encoded-Draft-IRI>`. Use `GET /esl/engineeringSymbols` to retrieve
+the symbol list as Turtle, JSON-LD, or JSON without a PCA role.
 
 The [symbol submission guide](digital-symbol-editor-submission-workflow.md) explains the
-equivalent Creator API and the shared Draft lifecycle. Reader and Creator clients can
-retrieve symbols as Turtle, JSON-LD, or JSON after authenticating. A submitted symbol
+equivalent Creator API and the shared Draft lifecycle. A submitted symbol
 is locked against Creator changes and cannot be withdrawn to Draft through the
 documented workflow.

@@ -11,27 +11,27 @@ resource is in its lifecycle.
 
 | Access | Interactive capabilities | API capabilities |
 |---|---|---|
-| No PCA role | Open Libraries and Search, search and filter content, open HTML content pages, and inspect status and relationships | No API access |
-| Reader | Continue to use the interactive reading journey | Search and retrieve supported machine-readable representations |
-| Creator | Use the Reader retrieval workflows, plus the Create workspace, Draft authoring, Draft editing, and submission for review | Search and retrieve data, create and update supported content, then submit Draft resources |
-| Reviewer | Review submitted content, inspect effects on dependencies, and approve or reject with justification | Governance operations intended for the review application |
+| No PCA role | Open Libraries and Search, search and filter content, open HTML content pages, and inspect status and relationships | Retrieve a known resource as JSON or RDF, download eligible collections, use the search API, retrieve the engineering-symbol list and get complete IMF SHACL |
+| Creator | Use the public retrieval workflows, plus the Create workspace, Draft authoring, Draft editing, and submission for review | Search and retrieve data, create and update supported content, then submit Draft resources |
+| SPARQL Reader | Use the API to query relationships across resources | Run read-only SPARQL queries with the `SparqlReader` role |
+| Reviewer | Review submitted content, inspect effects on dependencies, and approve or reject and record a reason for rejection | Governance operations intended for the review application |
 
 ## What is public
 
 You can use these capabilities without a PCA role:
 
 - browse Libraries and Search;
-- open reference-data resources as HTML;
+- open a reference-data resource as HTML or request supported JSON and RDF formats from its access URL;
+- download a collection in the formats offered on its page;
 - inspect their status, provenance, and relationships before deciding whether to use
   them.
 
-## What Reader adds
+## Reader access
 
-Reader is for programmatic consumption of protected data representations. Across PCA's
-supported endpoints, these include JSON, JSON-LD, Turtle, TriG, N-Triples, RDF/XML,
-and N-Quads. Not every endpoint supports every format; consult the
-[API endpoint and error reference](pca-consume/api-reference.md) for the formats that
-apply to each endpoint family.
+The search API, the engineering-symbol list and complete IMF SHACL are available
+without a PCA role, including for registered integrations. Read-only SPARQL uses a separate role. Check the
+[API endpoint and error reference](pca-consume/api-reference.md) for the formats and
+access associated with each task.
 
 Reader does not add the Create workspace and does not authorize content changes.
 
@@ -54,7 +54,7 @@ Reviewer workflow.
 
 ## How authorization is applied
 
-The PCA web application signs people in through Microsoft identity. API clients use an
+The PCA web application signs people in through Microsoft identity. For protected operations, API clients use an
 OAuth 2.0 bearer access token, whether the caller is a person or a PCA-registered
 application. The API checks the role in that identity.
 [Authentication and authorization](pca-consume/api-authentication.md) explains the user,

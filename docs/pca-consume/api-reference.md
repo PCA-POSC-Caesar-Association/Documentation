@@ -1,23 +1,29 @@
 ---
 title: API endpoint and error reference
-description: Supported Reader and Creator endpoint families, methods, content types, statuses, and errors for PCA integrations.
+description: Public and role-specific endpoints, methods, content types, statuses, and errors for PCA integrations.
 ---
 
-This page is a workflow-oriented route summary. Use the deployed Swagger document for
-payload schemas and examples, but remember that selected search and dereferencing routes
-are intentionally absent from Swagger.
+All routes are relative to the base URL for your PCA environment. Use Swagger for
+request schemas and examples. The search index is omitted from Swagger.
 
-All routes are relative to the base URL supplied for your PCA environment.
-
-## Authenticated read endpoints
+## Read endpoints
 
 | Method and route | Access | Purpose and formats |
 |---|---|---|
-| `GET /search/search-index` | Reader or Creator | Search available content. Returns JSON with labels, identifiers, types, collection context, links, and status where available. |
-| `GET /<recognized-content-path>` | Reader or Creator | Dereference a resource as JSON, JSON-LD, Turtle, TriG, N-Triples, RDF/XML, or N-Quads, according to `Accept`. For ontology RDF, `detailLevel` is `1` for Summary, `2` for Relations (the default), or `3` for Complete. |
-| `GET /esl/engineeringSymbols` | Reader or Creator | Retrieve engineering symbols as JSON, JSON-LD, or Turtle. |
-| `GET /api/blocks/complete-imf-shacl` | Reader or Creator | Assemble complete block SHACL. `blockId` is a lowercase GUID; supports JSON-LD, plain text, Turtle, or TriG. |
-| `GET /api/terminals/complete-imf-shacl` | Reader or Creator | Assemble complete terminal SHACL. `terminalId` is a lowercase GUID; supports JSON-LD, plain text, Turtle, or TriG. |
+| `GET /<recognized-content-path>` | No PCA role | Request HTML, JSON, JSON-LD, Turtle, TriG, N-Triples or RDF/XML with `Accept`. Formats vary by resource. |
+| `GET /resource?iri=<encoded-IRI>` | No PCA role | Open a supported SKOS, DCAT or SHACL resource available in PCA as HTML or JSON. Use an absolute HTTP(S) IRI. |
+| `GET /search/search-index` | No PCA role | Retrieve the search index with identifiers, labels, types, collections and status where available. |
+| `GET /search/mappings` or `GET /search/references` | No PCA role | [Look up an exact code or URI](get-content-through-the-api.md#find-a-resource-by-name-or-external-reference). Add `catalog` and `version` to distinguish matches. |
+| `POST /rdf/query?server=main` | SPARQL Reader | Run a [read-only SPARQL query](sparql-queries.md). |
+| `GET /esl/engineeringSymbols` | No PCA role | Retrieve engineering symbols as JSON, JSON-LD, or Turtle. |
+| `GET /api/blocks/complete-imf-shacl` | No PCA role | Assemble complete block SHACL. `blockId` is a lowercase GUID; supports JSON-LD, plain text, Turtle, or TriG. |
+| `GET /api/terminals/complete-imf-shacl` | No PCA role | Assemble complete terminal SHACL. `terminalId` is a lowercase GUID; supports JSON-LD, plain text, Turtle, or TriG. |
+
+For an ordinary OWL ontology, omitting `detailLevel` returns its declaration and owned
+content, including recorded term statuses. Request `Relations` for incoming imports
+and `Complete` for a wider RDF description. Named levels and `1`, `2`, `3` are
+accepted. For compact SchedEx term JSON, omit the level. Add
+`valueLists=summary` when you only need list names, identifiers and counts.
 
 ## Creator write endpoints
 
@@ -45,8 +51,8 @@ supported while the target is Draft and requires a change justification.
 
 ## Creator request model
 
-All write DTOs extend a common reference-term model. JSON property names are shown in
-the deployed Swagger schema; the conventional camel-case fields are:
+Use the following fields when preparing a JSON request. The Swagger schema lists the
+required fields for each resource type.
 
 | Common field | Meaning |
 |---|---|
@@ -63,11 +69,11 @@ Type-specific fields are added to that common model:
 
 | Resource | Type-specific request fields |
 |---|---|
-| Library/ontology | `upperOntologies`, optional `cfihosPrefix`, optional `backupFrequency` |
+| Library/ontology | `upperOntologies`, `cfihosPrefix` and `cfihosIdentityMode` for CFIHOS+ numbering, optional `backupFrequency` |
 | Reference-data class | `subClassOf` |
 | Property | `range`, `types` |
 | CFIHOS equipment/tag class | `entityType` (`equipment` or `tag`), `superEntity`, `propertyReferences`; flags `requiresSparePartInformation`, `installedIndicator`, `isAbstract` |
-| CFIHOS property reference | `propertyUri`, `minCardinality`, `maxCardinality` |
+| CFIHOS property reference | `propertyUri`, `minCardinality`, `maxCardinality`, optional `siUnitOfMeasureRef` and `imperialUnitOfMeasureRef` |
 | CFIHOS picklist aggregate | `subClassOf`, optional complete `picklistValues` array; each value has optional existing `id`, `name`, and `description` |
 | Standalone picklist value | `picklist` parent IRI |
 | Unit of measure | `dimensionRef`, `measurementSystem`, `symbol` |
@@ -77,6 +83,11 @@ Type-specific fields are added to that common model:
 | IMF block | optional `classification`, required `aspect`, `referenceTerms`, `attributeReferences`, `terminalReferences`, `hasPartBlockReferences` |
 | IMF entity reference | `entityUri`, `minCardinality`, `maxCardinality` |
 | Engineering symbol | `dcIdentifier`, `height`, `width`, required `shape`, required-for-editor `centerOfRotation`, and `connectionPoints` |
+
+For controlled manual CFIHOS+ numbering, supply `cfihosIdentifierNumber` on creation,
+including for each new picklist value. Omit this field for automatic numbering. A
+library created through an older integration with no CFIHOS numbering scheme can
+return a GUID-based IRI. Store the returned identifier in either case. See [CFIHOS+ extensions](../pca-evolve/cfihos-extensions.md#cfihos-identifier-numbers).
 
 For a symbol, `shape` contains geometry; center and connection-point objects carry X/Y
 positions, and a connection point also carries `id` and integer `direction`. Use Swagger
@@ -118,8 +129,12 @@ submit the parent aggregate; every value must still be Draft.
 | `404 Not Found` | Route or resource was not found. Check environment and IRI. |
 | `406 Not Acceptable` | The requested representation is not supported. Change `Accept`. |
 | `409 Conflict` | Duplicate resource, invalid lifecycle transition, or concurrent change. Reload current state before retrying. |
+| `413 Payload Too Large` | Reduce the SPARQL request size. |
+| `422 Unprocessable Entity` | The requested collection export exceeds a limit or cannot be produced. Read the response detail. |
+| `429 Too Many Requests` | A download or query is busy. Honor `Retry-After` when supplied and retry later. |
 | `500 Internal Server Error` | Unexpected failure or detected reference-data integrity problem. Record the `traceId`. |
-| `503 Service Unavailable` | Search cache is temporarily unavailable. Honor `Retry-After`—currently 60 seconds—and use `traceId` for support. |
+| `503 Service Unavailable` | Search is temporarily unavailable. Honor `Retry-After`—currently 60 seconds—and use `traceId` for support. |
+| `504 Gateway Timeout` | Retry a timed-out download later or narrow a SPARQL query. |
 
 When requesting support, record the HTTP status, Problem Details type and title, safe
 request context, and `traceId` where available. Never include the bearer token.

@@ -34,6 +34,6 @@ Create referenced attribute types first so their IRIs can be selected reliably.
 - Retrieve complete SHACL:
   `GET /api/terminals/complete-imf-shacl?terminalId=<lowercase-guid>`
 
-With Reader or Creator access, the complete-SHACL endpoint supports JSON-LD, plain
-text, Turtle, and TriG. The terminal ID must be a lowercase GUID. It assembles the
+You can retrieve complete SHACL as JSON-LD, plain text, Turtle, or TriG without a PCA role.
+The terminal ID must be a lowercase GUID. It assembles the
 constraint graph for consumption; it does not submit or approve the type.

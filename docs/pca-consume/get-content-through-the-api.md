@@ -1,82 +1,87 @@
 ---
 title: Find and retrieve data through the API
-description: Choose between authorized search, dereferenceable resources, engineering-symbol data, and IMF SHACL.
+description: Find an identifier, look up an external reference, retrieve an ontology, or download a collection.
 ---
 
-## Before you start
+If you know the resource IRI, follow its HTTPS access link and request the format you
+need. If you only have a name or an external catalogue code, find the PCA identifier first.
 
-Choose the narrowest retrieval pattern that answers your question. Search finds an IRI;
-dereferencing returns a representation of that resource; specialized endpoints assemble
-content for a particular domain workflow.
+## Find a resource by name or external reference
 
-Read [Authentication and authorization](api-authentication.md) and obtain a Reader or
-Creator access token before using the API. Opening a human-readable HTML content page in
-the browser is a separate journey and does not require an API token.
+Use `GET /search/search-index` for discovery. Compare labels, types, collections and
+status, then follow the access link for the resource you chose. See
+[Identifiers and representations](formats-and-identifiers.md) if you work in more than
+one PCA environment.
 
-## Main API consumption patterns
+For an **exact external code or URI**, use one of these lookups.
 
-### 1. Search and discovery
-
-Use the search endpoints when you first need to locate relevant resources.
-
-- Search index: `GET /search/search-index`
-
-Typical use:
-
-1. Query the search index to locate likely resources.
-2. Inspect the returned identifiers, labels, types, ontology information, and links.
-3. In production, follow the returned links rather than constructing a host from the
-   identifier. In another environment, use an environment-specific returned `Link` or
-   target that environment when forming the request URL, as explained in
-   [Identifiers and representations](formats-and-identifiers.md).
-
-### 2. Reference-data retrieval
-
-Use dereferenceable content endpoints when you already know the resource path and need machine-readable output.
-
-Use a Reader or Creator access token and request the required JSON or RDF representation
-with `Accept`.
-
-Typical use:
-
-1. Start with a known PCA path or identifier.
-2. Request the resource with the representation you need.
-3. Use the returned RDF in your downstream workflow.
-
-For ontology resources, `detailLevel` controls how much context PCA returns:
-
-| Value | Meaning |
+| What you know | Request |
 |---|---|
-| `1` | Summary |
-| `2` | Relations; this is the default |
-| `3` | Complete ontology, including its members and related ontology context |
+| An identifier at either end of a recorded mapping | `GET /search/mappings` |
+| A cited definition source, a mapping, or either kind of reference | `GET /search/references` |
 
-For example, this request retrieves the complete IDO core ontology as Turtle. The
-legacy RDS URL redirects to the current PCA host, so `--location-trusted` is needed to
-forward the bearer token across this known PCA-owned redirect:
+Both routes use the same access as the search index in your environment. For a protected
+integration, send the bearer token supplied for that access. Supply exactly one of `code` and `uri`. For example, to find resources whose definition
+cites code `00123` in a particular catalogue and release, substitute the catalogue
+name and release in this example.
 
 ```bash
-curl --location-trusted \
+curl --get 'https://posccaesar.org/search/references' \
   --header 'Authorization: Bearer <access-token>' \
-  --header 'Accept: text/turtle' \
-  'https://rds.posccaesar.org/ontology/lis14/ont/core?detailLevel=3'
+  --data-urlencode 'code=00123' \
+  --data-urlencode 'catalog=Catalog A' \
+  --data-urlencode 'version=1' \
+  --data-urlencode 'referenceType=definition-source'
 ```
 
-Use `detailLevel=3` with an RDF representation. The current HTML and JSON handlers do
-not return the complete ontology view.
+- Exact lookup preserves case, spaces and leading zeros. `123` can therefore miss a
+  match for `00123`. Omit `version` to include all recorded versions and references
+  with no version.
+- `referenceType` accepts `definition-source`, `mapping`, or `all` (the default).
+  A citation returns the resource whose definition cites the source. A mapping retains
+  its recorded direction even when the identifier matched the target.
+- Check `outcome` (`none`, `single` or `multiple`) and inspect each candidate's
+  matches. Several resources can refer to the same code. A citation consisting only
+  of text can be found in browser Search, but has no code for exact lookup.
 
-### 3. Specialized technical retrieval
+## Read an ontology
 
-Some content families expose dedicated endpoints that are useful in specific workflows.
+For an ordinary OWL ontology, omit `detailLevel` to retrieve its own content. In RDF
+this includes the ontology declaration, its outgoing imports and the terms it defines.
+In JSON you get member summaries with identifiers, labels and recorded workflow status
+where available. A term can have a different status from its library.
 
-Supported examples include:
+For example, to retrieve the IDO core ontology as Turtle, send a direct request without
+a token.
 
-- `GET /api/blocks/complete-imf-shacl?blockId=<lowercase-guid>`;
-- `GET /api/terminals/complete-imf-shacl?terminalId=<lowercase-guid>`;
-- `GET /esl/engineeringSymbols`.
+```bash
+curl --header 'Accept: text/turtle' \
+  'https://posccaesar.org/ontology/lis14/ont/core'
+```
 
-**Note:** IMF IDs must use a lowercase GUID.
+Choose an explicit level when you need a different scope for an ontology RDF request.
 
-For the supported route families, see the
-[API endpoint and error reference](api-reference.md). Contact PCA before depending on
-anything undocumented.
+| `detailLevel` | When to use it |
+|---|---|
+| `Summary` or `1` | You need a short description. |
+| `Relations` or `2` | You need surrounding relationships, including other ontologies that import this one. |
+| `Complete` or `3` | You need the wider RDF description, including members and related context. |
+
+For example, append `?detailLevel=Relations` to an ordinary ontology URL when looking
+for incoming imports. JSON fields depend on the resource type. For SchedEx,
+use its [term and collection examples](schedule-exchange.md).
+
+## Download a collection
+
+Open the collection in your browser, select **Download**, and choose one of the
+formats offered. For IDO core, select **Download ISO FDIS version** and then
+**Download Turtle file**. See [Use content in the browser](get-content-through-the-ui.md#download-a-collection)
+for the formats available for each collection.
+
+## Retrieve symbols or complete IMF SHACL
+
+Use `GET /esl/engineeringSymbols` for the engineering-symbol list. To retrieve
+complete IMF SHACL, use `GET /api/blocks/complete-imf-shacl?blockId=<lowercase-guid>`
+or `GET /api/terminals/complete-imf-shacl?terminalId=<lowercase-guid>`. Pass the
+lowercase GUID from the IMF identifier. For formats and response codes, see the
+[API endpoint and error reference](api-reference.md).

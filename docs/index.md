@@ -9,7 +9,7 @@ Use the table below to map your goal quickly to the corresponding guidance.
 | Your goal | Start here | Typical access |
 |---|---|---|
 | Find an existing term, class, type, or symbol | [Find and understand data](pca-explore/index.md) (`PCA Explore`) | No PCA role |
-| Retrieve data for software or analysis | [Use data in applications](pca-consume/index.md) (`PCA Consume`) | Reader |
+| Retrieve data for software or analysis | [Use data in applications](pca-consume/index.md) (`PCA Consume`) | No role for a known resource IRI. See the guide for other endpoints. |
 | Create a library or extend content | [Create and extend content](pca-evolve/index.md) (`PCA Evolve`) | Creator |
 | Save work and send it to review | [Work with drafts and submit content](pca-evolve/drafts-and-submission.md) | Creator |
 | Assess a proposal and record an outcome | [Review and approve changes](pca-govern/index.md) (`PCA Govern`) | Reviewer |
@@ -27,7 +27,7 @@ Before an authenticated API call or any authoring task, read
 [Roles, access, and content states](roles-access-and-content-states.md). A role controls
 what you may do, while a content status tells you where a resource is in its lifecycle.
 The [API endpoint and error reference](pca-consume/api-reference.md) then summarizes the
-supported Reader and Creator endpoint families.
+access and formats for each endpoint family.
 
 These platform guides explain how to perform an action. **Libraries and Standards**
 explains the collections you are working with, and **Governance** explains ownership,

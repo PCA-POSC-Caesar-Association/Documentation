@@ -4,29 +4,24 @@ description: Assess approval or rejection impact, handle picklist aggregates and
 ---
 
 A review outcome can affect referenced or dependent content, not only the proposal shown
-at the top of the page. The platform therefore binds the decision to the exact review
-item set and version that the Reviewer assessed.
+at the top of the page. Choose the intended outcome to see which other resources it would affect.
 
 ## Check impact and record the decision
 
 1. Open the submitted review item.
 2. Start the approval or rejection action.
 3. Inspect approval or rejection dependencies and any aggregate members.
-4. Confirm that every review item is present once and that the set matches the current
-   proposal.
-5. Confirm that the dependency impact is understood under the applicable governance
-   rules.
-6. Provide a specific decision justification.
-7. Record the Approved or Rejected status and verify the result.
+4. For **Approve**, review the Pending review items this proposal relies on. Approval
+   also approves those items. For **Reject**, review the Pending review items that rely
+   on this proposal. Rejection also rejects those items.
+5. Confirm the impact and enter your comment. Rejection requires a reason. The
+   approval comment is optional in the form. Follow the working group's requirements
+   for recording its decision.
+6. Record the outcome and verify the resulting statuses.
 
-## What the platform checks
-
-The review implementation includes support for:
-
-- viewing submitted items
-- seeing approval dependencies
-- seeing rejection dependencies
-- requiring decision justification and dependency-impact acknowledgement.
+If the proposal changes before you confirm, the decision is refused. The form clears
+the confirmation and requests the current dependencies. Review the list again before
+confirming, even if the intended outcome is the same.
 
 ## Picklist aggregate behavior
 

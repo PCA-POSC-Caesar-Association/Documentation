@@ -41,7 +41,7 @@ submission instead of recreating it. Submitted symbols are locked against Creato
 - Create Draft: `POST /esl/engineeringSymbols`
 - Update Draft: `PUT /esl/engineeringSymbols?iri=<encoded-Draft-IRI>`
 - Submit: `PUT /status/submit?iri=<encoded-Draft-IRI>`
-- Reader or Creator retrieval: `GET /esl/engineeringSymbols`
+- Retrieve symbols without a PCA role: `GET /esl/engineeringSymbols`
 
 Use Swagger for the geometry, center, and connection-point payload schema. The center
 is a single point. Connection points include identity, X/Y position, and direction.

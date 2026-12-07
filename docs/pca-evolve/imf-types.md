@@ -32,7 +32,7 @@ relationships, and domain-specific checks. Keep the returned IRI: later IMF type
 those IRIs as references.
 
 When the type is ready, follow the shared
-[Draft and submission workflow](drafts-and-submission.md). Reader and Creator clients
-can also retrieve complete SHACL for a block or terminal when they need the assembled
-constraint graph; [Find and retrieve data through the API](../pca-consume/get-content-through-the-api.md)
+[Draft and submission workflow](drafts-and-submission.md). You can retrieve complete SHACL
+for a block or terminal without a PCA role when you need the assembled constraint
+graph. [Find and retrieve data through the API](../pca-consume/get-content-through-the-api.md)
 and the endpoint reference describe that consumption path.

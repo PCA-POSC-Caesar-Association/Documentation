@@ -26,20 +26,22 @@ Before you start, prepare:
 - domain/range or equivalent semantics for a property, as required by the form; and
 - any upper ontologies for a new library.
 
-A new library can also include a CFIHOS namespace prefix and an automatic backup
-frequency of daily, weekly, or monthly. If the library will be used for CFIHOS+, both
-the CFIHOS namespace prefix and **CFIHOS RDL v2.0** as an upper ontology must be set.
-Choose these settings with the collection owner; they are operational settings, not
-content review outcomes.
+For a CFIHOS+ library, select **CFIHOS RDL v2.0** as an upper ontology. Enter the
+**CFIHOS organisation prefix** as a code, such as `ORG`, and choose **Identifier
+assignment**. **Automatic numbering** assigns the next number for each content type
+and suits most project extensions. Choose **Controlled manual numbering** only when
+your organization governs the numbering plan and assigns numbers to authors. Confirm
+the prefix and numbering choice with the collection owner before saving. Both are
+fixed when the library is created. See [CFIHOS+ identifier numbers](cfihos-extensions.md#cfihos-identifier-numbers).
 
 ## Create in the PCA platform
 
 1. Search for the library, class, property, and close alternatives.
-2. Open **Create > Reference data** and choose Library, Class, or Property.
+2. Open **Create > Reference data** and choose **New library**, **Taxonomy class** or **Taxonomy property**.
 3. Select and verify the target library when the resource is not itself a library.
 4. Enter the definition, justification, relationships, sources, and mappings.
 5. For a library, configure upper ontologies and the agreed backup frequency. For a
-   CFIHOS+ library, also set the CFIHOS namespace prefix and select **CFIHOS RDL v2.0**.
+   CFIHOS+ library, also confirm the organisation prefix and identifier assignment.
 6. Choose **Save as Draft**.
 7. Follow **View draft**, check the generated IRI and status, and edit if required.
 8. Use **Submit for review** only when the Draft is complete.
