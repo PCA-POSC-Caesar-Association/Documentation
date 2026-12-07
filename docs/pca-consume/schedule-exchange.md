@@ -14,9 +14,7 @@ name, both settings show it.
 ## Read a term and its requirements
 
 Read the definition and value requirements as you would on other PCA content pages.
-The requirements describe the value to supply **if the term is used**. The exchange
-determines which terms the schedule needs. Check which fields are required and
-whether a format is required or recommended. Choose **Technical** to inspect a
+The requirements describe the value to supply **if the term is used**. Choose **Technical** to inspect a
 format or follow its rule source to the SHACL shape.
 
 The value you supply depends on the term. For example, **Hot work required** takes

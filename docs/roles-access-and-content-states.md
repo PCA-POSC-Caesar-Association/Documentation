@@ -12,7 +12,6 @@ resource is in its lifecycle.
 | Access | Interactive capabilities | API capabilities |
 |---|---|---|
 | No PCA role | Open Libraries and Search, search and filter content, open HTML content pages, and inspect status and relationships | Retrieve a known resource as JSON or RDF, download eligible collections, use the search API, retrieve the engineering-symbol list and get complete IMF SHACL |
-| Reader | Continue to use the interactive reading journey | Search and retrieve supported machine-readable representations |
 | Creator | Use the public retrieval workflows, plus the Create workspace, Draft authoring, Draft editing, and submission for review | Search and retrieve data, create and update supported content, then submit Draft resources |
 | SPARQL Reader | Use the API to query relationships across resources | Run read-only SPARQL queries with the `SparqlReader` role |
 | Reviewer | Review submitted content, inspect effects on dependencies, and approve or reject and record a reason for rejection | Governance operations intended for the review application |
