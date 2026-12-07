@@ -32,12 +32,11 @@ You can download these files without signing in.
 | CFIHOS+ library created through PCA that imports CFIHOS v2.0 directly or through another library | Excel or any of the four RDF formats. Externally Managed collections are excluded. |
 | IDO core | Choose **Download ISO FDIS version**, then **Download Turtle file** for the copy submitted to ISO at the FDIS stage. For the current public ontology, use its resource IRI. |
 
-Choose Excel to work with the members defined directly in a CFIHOS+ library.
+Excel is also available for those used to working with CFIHOS in spreadsheets.
 For example, an equipment class appears on **Equipment classes**, and the properties
 assigned to it appear on **Property assignments**. A property imported from another
 library can appear there as a reference without becoming a row on **Properties**.
 Check each member's recorded status before reuse. The workbook can include Drafts.
 
 If the page has no download control, you can still request a supported representation
-of its IRI. If a download is busy or times out, try again later. To request the same
-attachment from software, see [Download a collection through the API](get-content-through-the-api.md#download-a-collection).
+of its IRI. If a download is busy or times out, try again later.

@@ -13,7 +13,7 @@ that identity has the PCA role required for the requested action.
 | Request | Required access |
 |---|---|
 | Interactive Libraries and Search, direct HTML, JSON and RDF resource reads, and eligible collection downloads | No PCA role |
-| Search API, engineering-symbol list and complete IMF SHACL for a registered integration | Reader or Creator |
+| Search API, engineering-symbol list and complete IMF SHACL for a registered integration | No PCA role |
 | Read-only SPARQL query | SPARQL Reader (`SparqlReader`) |
 | Create or update supported content | Creator |
 | Submit a Draft | Creator or Reviewer |
@@ -92,7 +92,8 @@ curl --request POST \
   --data-urlencode 'grant_type=client_credentials'
 ```
 
-Read the `access_token` from the response and use it for a PCA request:
+Read the `access_token` from the response and send it with protected requests.
+A token is optional for the search request shown here.
 
 ```bash
 curl --header 'Authorization: Bearer <access-token>' \

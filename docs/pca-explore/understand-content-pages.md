@@ -54,8 +54,8 @@ untagged text and other available languages. The interface labels stay in Englis
 - In a SKOS concept scheme, follow broader or narrower concepts. A DCAT dataset can
   list distributions with access or download links. A SHACL shape describes rules
   for values. Follow the links provided by the resource.
-- In Schedule Exchange, you can switch between descriptive names and the names used
-  in a schedule. See [Use Schedule Exchange](../pca-consume/schedule-exchange.md).
+- In SchedEx, you can switch between descriptive names and the names used
+  in a schedule. See [Use SchedEx](../pca-consume/schedule-exchange.md).
 
 ## Interpret the actions on a page
 

@@ -84,14 +84,13 @@ keeping their original identifiers, include:
 - any resource below `http://rds.posccaesar.org/ontology/lis14/rdl/`;
 - any resource below `http://rds.posccaesar.org/ontology/plm/rdl/`;
 - the unversioned LIS14 core ontology IRI; and
-- the recognized unversioned PLM ontology IRIs for core, CHEBI adaptation, document,
+- the unversioned PLM ontology IRIs for core, CHEBI adaptation, document,
   process, equipment, UoM, datasheet, NORSOK Z-001, and core collect.
 
-For IDO core, the unversioned path identifies the latest release. Use
-`/ontology/lis14/ont/core/4.1` or `/ontology/lis14/ont/core/4.2` when you need
-that specific published ontology. Both paths support machine-readable formats.
-Use the unversioned page to browse IDO in HTML. For other legacy identifiers,
-follow the access link supplied by PCA and keep the original IRI in your data.
+For IDO core, the unversioned path identifies the latest release. Use the
+`owl:versionIRI` when you need a specific version of IDO. The unversioned path of IDO
+is browseable in HTML. Remember to always keep the original IRI of whichever content
+you are using in your data.
 
 ## Human-readable and machine-readable views
 
@@ -126,7 +125,8 @@ If none of your requested formats is available, the resource request returns
 
 Some SKOS, DCAT and SHACL resources have an external IRI and a PCA access link of the
 form `/resource?iri=…`. Follow that link for HTML or JSON. It works for supported
-resources already available in PCA. Keep the original IRI when citing the resource.
+resources already available in PCA. Other formats must be requested from the original
+publisher. Keep the original IRI when citing the resource.
 
 ## Practical advice
 

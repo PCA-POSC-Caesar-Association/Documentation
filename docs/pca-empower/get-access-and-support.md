@@ -9,9 +9,9 @@ identify what your next task requires, then send the request details below to
 
 | Need | Request |
 |---|---|
-| Browse and search, read a resource by IRI as HTML, JSON or RDF, or download an eligible collection | No role |
-| Use the search API, engineering-symbol list or complete IMF SHACL in a registered integration | Reader |
-| Run read-only SPARQL queries | SPARQL Reader (`SparqlReader`) for the intended environment |
+| Browse and search, read a resource by IRI as HTML, JSON or RDF | No role |
+| Use the search API, engineering-symbol list or complete IMF SHACL in a registered integration | No role |
+| Run read-only SPARQL queries | SPARQL Reader |
 | Create, edit, and submit Draft content | Creator |
 | Record review outcomes | Reviewer appointment through the governance process |
 
@@ -26,14 +26,12 @@ Include:
 - whether you intend to use the interactive interface, API, or both; and
 - an owner and expected duration if access is temporary.
 
-## Request an integration
+## Request specific access
 
 PCA supports approved registered applications and services. State the endpoint families,
 expected volume, calling organization, data handling, credential owner, and operational
 contact. PCA will confirm the intended access, register the
-application, and supply the environment-specific authentication details. Do not build
-an integration service around a copied user token; follow
-[Authentication and authorization](../pca-consume/api-authentication.md).
+application, and supply the environment-specific authentication details.
 
 ## Request content hosting
 

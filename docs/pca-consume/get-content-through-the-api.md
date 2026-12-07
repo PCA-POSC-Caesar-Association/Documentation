@@ -68,24 +68,15 @@ Choose an explicit level when you need a different scope for an ontology RDF req
 | `Complete` or `3` | You need the wider RDF description, including members and related context. |
 
 For example, append `?detailLevel=Relations` to an ordinary ontology URL when looking
-for incoming imports. JSON fields depend on the resource type. For Schedule Exchange,
+for incoming imports. JSON fields depend on the resource type. For SchedEx,
 use its [term and collection examples](schedule-exchange.md).
 
 ## Download a collection
 
-Use `GET /api/collections/download` with the collection's absolute IRI in `id` and a
-supported `format`. For example, this downloads the CFIHOS v2.0 base collection as
-Turtle without a token.
-
-```bash
-curl --fail --get 'https://posccaesar.org/api/collections/download' \
-  --data-urlencode 'id=https://posccaesar.org/ontologies/cfihos/v2.0' \
-  --data-urlencode 'format=ttl' --output cfihos-v2.ttl
-```
-
-The available formats depend on the collection. See
-[Use content in the browser](get-content-through-the-ui.md#download-a-collection)
-for Excel eligibility and the ISO FDIS download.
+Open the collection in your browser, select **Download**, and choose one of the
+formats offered. For IDO core, select **Download ISO FDIS version** and then
+**Download Turtle file**. See [Use content in the browser](get-content-through-the-ui.md#download-a-collection)
+for the formats available for each collection.
 
 ## Retrieve symbols or complete IMF SHACL
 

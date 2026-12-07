@@ -12,18 +12,17 @@ request schemas and examples. The search index is omitted from Swagger.
 |---|---|---|
 | `GET /<recognized-content-path>` | No PCA role | Request HTML, JSON, JSON-LD, Turtle, TriG, N-Triples or RDF/XML with `Accept`. Formats vary by resource. |
 | `GET /resource?iri=<encoded-IRI>` | No PCA role | Open a supported SKOS, DCAT or SHACL resource available in PCA as HTML or JSON. Use an absolute HTTP(S) IRI. |
-| `GET /api/collections/download?id=<encoded-IRI>&format=<format>` | No PCA role | Download an eligible collection as `ttl`, `jsonld`, `trig`, `nt` or `xlsx`, according to the [collection's available formats](get-content-through-the-ui.md#download-a-collection). |
-| `GET /search/search-index` | Use Reader or Creator credentials where required by your environment | Retrieve the search index with identifiers, labels, types, collections and status where available. |
-| `GET /search/mappings` or `GET /search/references` | Same as search index | [Look up an exact code or URI](get-content-through-the-api.md#find-a-resource-by-name-or-external-reference). Add `catalog` and `version` to distinguish matches. |
+| `GET /search/search-index` | No PCA role | Retrieve the search index with identifiers, labels, types, collections and status where available. |
+| `GET /search/mappings` or `GET /search/references` | No PCA role | [Look up an exact code or URI](get-content-through-the-api.md#find-a-resource-by-name-or-external-reference). Add `catalog` and `version` to distinguish matches. |
 | `POST /rdf/query?server=main` | SPARQL Reader | Run a [read-only SPARQL query](sparql-queries.md). |
-| `GET /esl/engineeringSymbols` | Reader or Creator | Retrieve engineering symbols as JSON, JSON-LD, or Turtle. |
-| `GET /api/blocks/complete-imf-shacl` | Reader or Creator | Assemble complete block SHACL. `blockId` is a lowercase GUID; supports JSON-LD, plain text, Turtle, or TriG. |
-| `GET /api/terminals/complete-imf-shacl` | Reader or Creator | Assemble complete terminal SHACL. `terminalId` is a lowercase GUID; supports JSON-LD, plain text, Turtle, or TriG. |
+| `GET /esl/engineeringSymbols` | No PCA role | Retrieve engineering symbols as JSON, JSON-LD, or Turtle. |
+| `GET /api/blocks/complete-imf-shacl` | No PCA role | Assemble complete block SHACL. `blockId` is a lowercase GUID; supports JSON-LD, plain text, Turtle, or TriG. |
+| `GET /api/terminals/complete-imf-shacl` | No PCA role | Assemble complete terminal SHACL. `terminalId` is a lowercase GUID; supports JSON-LD, plain text, Turtle, or TriG. |
 
 For an ordinary OWL ontology, omitting `detailLevel` returns its declaration and owned
 content, including recorded term statuses. Request `Relations` for incoming imports
 and `Complete` for a wider RDF description. Named levels and `1`, `2`, `3` are
-accepted. For compact Schedule Exchange term JSON, omit the level. Add
+accepted. For compact SchedEx term JSON, omit the level. Add
 `valueLists=summary` when you only need list names, identifiers and counts.
 
 ## Creator write endpoints
@@ -133,9 +132,9 @@ submit the parent aggregate; every value must still be Draft.
 | `413 Payload Too Large` | Reduce the SPARQL request size. |
 | `422 Unprocessable Entity` | The requested collection export exceeds a limit or cannot be produced. Read the response detail. |
 | `429 Too Many Requests` | A download or query is busy. Honor `Retry-After` when supplied and retry later. |
-| `504 Gateway Timeout` | Retry a timed-out download later or narrow a SPARQL query. |
 | `500 Internal Server Error` | Unexpected failure or detected reference-data integrity problem. Record the `traceId`. |
 | `503 Service Unavailable` | Search is temporarily unavailable. Honor `Retry-After`—currently 60 seconds—and use `traceId` for support. |
+| `504 Gateway Timeout` | Retry a timed-out download later or narrow a SPARQL query. |
 
 When requesting support, record the HTTP status, Problem Details type and title, safe
 request context, and `traceId` where available. Never include the bearer token.

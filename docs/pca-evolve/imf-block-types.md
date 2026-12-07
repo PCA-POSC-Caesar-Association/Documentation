@@ -36,7 +36,7 @@ does not make an impossible required cycle.
 - Retrieve complete SHACL:
   `GET /api/blocks/complete-imf-shacl?blockId=<lowercase-guid>`
 
-With Reader or Creator access, the complete-SHACL endpoint supports JSON-LD, plain
-text, Turtle, and TriG. The block ID must be a lowercase GUID. Consumers should still
+You can retrieve complete SHACL as JSON-LD, plain text, Turtle, or TriG without a PCA role.
+The block ID must be a lowercase GUID. Consumers should still
 inspect the block's status and provenance before treating the assembled graph as
 approved production content.

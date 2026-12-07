@@ -3,7 +3,8 @@ title: Run a read-only SPARQL query
 description: Query PCA data with SPARQL Reader access and choose a result format for a table or an RDF graph.
 ---
 
-Use SPARQL when you need to find relationships across resources. For example, you can
+Use SPARQL when you need to find relationships across resources or customize the search
+to or response from the service. For example, you can
 list the terms defined by a particular ontology. Request **SPARQL Reader**
 (`SparqlReader`) access for the environment you intend to query. This is a separate
 permission from Reader. [Get access and support](../pca-empower/get-access-and-support.md)

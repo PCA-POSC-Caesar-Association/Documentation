@@ -16,7 +16,7 @@ nav:
     - Identifiers and representations: pca-consume/formats-and-identifiers.md
     - Authentication and authorization: pca-consume/api-authentication.md
     - Find and retrieve data through the API: pca-consume/get-content-through-the-api.md
-    - Use Schedule Exchange: pca-consume/schedule-exchange.md
+    - Use SchedEx: pca-consume/schedule-exchange.md
     - Run a read-only SPARQL query: pca-consume/sparql-queries.md
     - API endpoint and error reference: pca-consume/api-reference.md
   - Create and extend content (PCA Evolve):

@@ -10,7 +10,7 @@ Use data in applications—also called **PCA Consume**—covers retrieving machi
 | What you need | Guide |
 |---|---|
 | Understand an identifier or request JSON/RDF for a known resource | [Identifiers and representations](formats-and-identifiers.md) |
-| Read Schedule Exchange terms, requirements and published value lists | [Use Schedule Exchange](schedule-exchange.md) |
+| Read SchedEx terms, requirements and published value lists | [Use SchedEx](schedule-exchange.md) |
 | Query relationships across resources | [Run a read-only SPARQL query](sparql-queries.md) |
 | Obtain and use an access token | [Authentication and authorization](api-authentication.md) |
 | Find an external code, read an ontology, or retrieve symbols or IMF SHACL | [Find and retrieve data through the API](get-content-through-the-api.md) |
